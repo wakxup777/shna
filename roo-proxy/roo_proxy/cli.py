@@ -12,6 +12,7 @@ from rich.table import Table
 
 from .config import (
     DEFAULT_CONFIG_FILE,
+    ProviderConfig,
     generate_default_config,
     load_config,
     save_config,
@@ -35,13 +36,17 @@ def setup_logging(verbose: bool = False, log_file: str = "") -> None:
 
 
 @click.group()
-@click.version_option(version="0.1.0", prog_name="roo-proxy")
+@click.version_option(version="0.2.0", prog_name="roo-proxy")
 def main() -> None:
-    """Roo Proxy - Localhost AI proxy manager for Roo Code."""
+    """Roo Proxy - Multi-format AI proxy with format translation.
+
+    Routes requests between OpenAI and Anthropic API formats,
+    with full CORS support for browser-based tools like app.roocode.com.
+    """
 
 
 @main.command()
-@click.option("--host", default=None, help="Bind address (default: 127.0.0.1)")
+@click.option("--host", default=None, help="Bind address (default: 0.0.0.0)")
 @click.option("--port", "-p", default=None, type=int, help="Bind port (default: 8080)")
 @click.option("--config", "-c", default=None, type=click.Path(), help="Config file path")
 @click.option("--verbose", "-v", is_flag=True, help="Enable debug logging")
@@ -58,12 +63,21 @@ def start(host: str | None, port: int | None, config: str | None, verbose: bool)
     setup_logging(verbose=verbose, log_file=cfg.log_file)
 
     active = cfg.get_active_provider()
-    console.print(f"[bold green]Roo Proxy v0.1.0[/bold green]")
+    console.print(f"[bold green]Roo Proxy v0.2.0[/bold green]")
     console.print(f"  Listening on: [cyan]http://{cfg.host}:{cfg.port}[/cyan]")
     console.print(f"  Active provider: [yellow]{active.name if active else 'none'}[/yellow]")
-    console.print(f"  Providers configured: {len(cfg.providers)}")
+    console.print(f"  Format: [yellow]{active.get_format() if active else 'n/a'}[/yellow]")
+    console.print(f"  Format translation: [yellow]{'enabled' if cfg.translate_formats else 'disabled'}[/yellow]")
+    console.print(f"  CORS: [yellow]{'enabled' if cfg.cors.enabled else 'disabled'}[/yellow]")
+    console.print(f"  Providers: {len(cfg.providers)}")
     console.print()
-    console.print("[dim]Configure Roo Code to use this as your API base URL:[/dim]")
+    console.print("[dim]Endpoints:[/dim]")
+    console.print(f"  OpenAI:    [bold]http://{cfg.host}:{cfg.port}/v1/chat/completions[/bold]")
+    console.print(f"  Anthropic: [bold]http://{cfg.host}:{cfg.port}/v1/messages[/bold]")
+    console.print(f"  Models:    [bold]http://{cfg.host}:{cfg.port}/v1/models[/bold]")
+    console.print(f"  Health:    [bold]http://{cfg.host}:{cfg.port}/health[/bold]")
+    console.print()
+    console.print("[dim]Configure Roo Code / app.roocode.com to use:[/dim]")
     console.print(f"  [bold]http://{cfg.host}:{cfg.port}/v1[/bold]")
     console.print()
 
@@ -101,6 +115,8 @@ def status(config: str | None) -> None:
     table.add_row("Log Requests", str(cfg.log_requests))
     table.add_row("Auth Token", "set" if cfg.auth_token else "not set")
     table.add_row("Default Provider", cfg.default_provider or "auto")
+    table.add_row("Format Translation", "enabled" if cfg.translate_formats else "disabled")
+    table.add_row("CORS", "enabled" if cfg.cors.enabled else "disabled")
 
     console.print(table)
     console.print()
@@ -108,20 +124,24 @@ def status(config: str | None) -> None:
     ptable = Table(title="Providers")
     ptable.add_column("Name", style="cyan")
     ptable.add_column("Base URL")
+    ptable.add_column("Format")
     ptable.add_column("Enabled")
     ptable.add_column("Priority")
     ptable.add_column("API Key")
     ptable.add_column("Rate Limit")
+    ptable.add_column("Models")
 
     for p in cfg.providers:
         key_status = "[green]set[/green]" if p.resolve_api_key() else "[red]missing[/red]"
         ptable.add_row(
             p.name,
             p.base_url,
+            p.get_format(),
             "[green]yes[/green]" if p.enabled else "[red]no[/red]",
             str(p.priority),
             key_status,
             str(p.rate_limit) if p.rate_limit else "unlimited",
+            str(len(p.models)),
         )
 
     console.print(ptable)
@@ -131,16 +151,15 @@ def status(config: str | None) -> None:
 @click.argument("name")
 @click.argument("base_url")
 @click.option("--api-key", default="", help="API key or $ENV_VAR reference")
+@click.option("--api-format", default="", help="API format: openai, anthropic (auto-detected if empty)")
 @click.option("--priority", default=0, type=int, help="Provider priority")
 @click.option("--config", "-c", default=None, type=click.Path(), help="Config file path")
 def add_provider(
-    name: str, base_url: str, api_key: str, priority: int, config: str | None
+    name: str, base_url: str, api_key: str, api_format: str, priority: int, config: str | None
 ) -> None:
     """Add a new provider to the configuration."""
     config_path = Path(config) if config else None
     cfg = load_config(config_path)
-
-    from .config import ProviderConfig
 
     existing = cfg.get_provider(name)
     if existing:
@@ -148,6 +167,8 @@ def add_provider(
         existing.base_url = base_url
         if api_key:
             existing.api_key = api_key
+        if api_format:
+            existing.api_format = api_format
         existing.priority = priority
     else:
         cfg.providers.append(
@@ -155,6 +176,7 @@ def add_provider(
                 name=name,
                 base_url=base_url,
                 api_key=api_key,
+                api_format=api_format,
                 priority=priority,
             )
         )

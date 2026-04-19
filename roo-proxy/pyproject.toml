@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roo-proxy"
-version = "0.1.0"
-description = "Localhost AI proxy manager for Roo Code on Kali Linux"
+version = "0.2.0"
+description = "Multi-format AI proxy with OpenAI/Anthropic translation and CORS support"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"

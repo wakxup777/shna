@@ -1,39 +1,42 @@
 # Roo Proxy
 
-A localhost AI proxy manager for [Roo Code](https://roocode.com), designed for Kali Linux and other Linux distributions.
+A multi-format AI proxy that translates between OpenAI and Anthropic API formats, with full CORS support for browser-based tools like [app.roocode.com](https://app.roocode.com).
 
-Roo Proxy sits between Roo Code and your AI providers (OpenAI, Anthropic, OpenRouter, etc.), giving you a single local endpoint to manage API keys, switch providers, enforce rate limits, and log requests.
+Inspired by [9router](https://github.com/decolua/9router)'s approach to multi-provider AI routing.
+
+## What It Does
+
+Roo Proxy sits between your AI client (Roo Code, Claude CLI, OpenClaw, Antigravity, or any OpenAI/Anthropic-compatible tool) and your AI providers. It gives you:
+
+- **A single local endpoint** that speaks both OpenAI and Anthropic formats
+- **Automatic format translation** -- send OpenAI format, proxy routes to Anthropic (and vice versa)
+- **Browser CORS support** -- use it with app.roocode.com or any web-based AI interface
+- **Multi-provider routing** -- switch between providers without reconfiguring your client
 
 ## Features
 
-- **Single endpoint** -- Point Roo Code at `http://127.0.0.1:8080/v1` and manage everything from the proxy
-- **Multi-provider support** -- Route requests to OpenAI, Anthropic, OpenRouter, or any OpenAI-compatible API
-- **Provider switching** -- Change providers without reconfiguring Roo Code (via config or `X-Provider` header)
-- **API key management** -- Store keys in config or reference environment variables (`$OPENAI_API_KEY`)
-- **Rate limiting** -- Per-provider rate limits to stay within quotas
-- **Request logging** -- Log all proxied requests for debugging and auditing
-- **Auth token** -- Optional `X-Proxy-Auth` header to secure the proxy on shared machines
-- **Streaming support** -- Full SSE streaming pass-through for chat completions
+- **Dual-format endpoints** -- `/v1/chat/completions` (OpenAI) and `/v1/messages` (Anthropic)
+- **Format auto-translation** -- OpenAI requests automatically converted for Anthropic providers (and reverse)
+- **Full streaming support** -- SSE streaming with cross-format translation
+- **CORS enabled by default** -- works with `app.roocode.com`, `localhost`, and custom origins
+- **Models endpoint** -- `/v1/models` aggregates models from all providers
+- **Tool/function calling** -- translates tool definitions and results between formats
+- **Rate limiting** -- per-provider rate limits
+- **Auth token** -- optional `X-Proxy-Auth` or `Authorization: Bearer` header
+- **Request logging** -- log all proxied requests for debugging
 
-## Installation
+## Quick Start
 
-### Quick install (Kali Linux / Debian)
+### Install
 
 ```bash
-git clone https://github.com/SHnan811/shna.git
+git clone https://github.com/wakxup777/shna.git
 cd shna/roo-proxy
 chmod +x install.sh
 ./install.sh
 ```
 
-### Manual install
-
-```bash
-python3 -m venv ~/.local/share/roo-proxy/venv
-~/.local/share/roo-proxy/venv/bin/pip install ./roo-proxy
-```
-
-### Development install
+### Or install manually
 
 ```bash
 cd roo-proxy
@@ -42,43 +45,23 @@ source .venv/bin/activate
 pip install -e '.[dev]'
 ```
 
-## Usage
-
-### Initialize configuration
+### Initialize config
 
 ```bash
 roo-proxy init
 ```
 
-This creates `~/.config/roo-proxy/config.yaml` with default provider templates.
+This creates `~/.config/roo-proxy/config.yaml` with default providers.
 
-### Edit configuration
+### Add your API key
 
-```yaml
-host: 127.0.0.1
-port: 8080
-log_requests: true
-auth_token: ''
-default_provider: anthropic
-providers:
-  - name: anthropic
-    base_url: https://api.anthropic.com/v1
-    api_key: $ANTHROPIC_API_KEY
-    enabled: true
-    priority: 20
-  - name: openai
-    base_url: https://api.openai.com/v1
-    api_key: $OPENAI_API_KEY
-    enabled: true
-    priority: 10
-  - name: openrouter
-    base_url: https://openrouter.ai/api/v1
-    api_key: $OPENROUTER_API_KEY
-    enabled: true
-    priority: 5
+Edit the config or set environment variables:
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."
+# or
+export OPENAI_API_KEY="sk-..."
 ```
-
-API keys can be set directly or referenced as environment variables with the `$` prefix.
 
 ### Start the proxy
 
@@ -86,69 +69,174 @@ API keys can be set directly or referenced as environment variables with the `$`
 roo-proxy start
 ```
 
-Options:
-- `--host` / `--port` -- Override bind address
-- `--config` / `-c` -- Use a custom config file
-- `--verbose` / `-v` -- Enable debug logging
+You'll see:
 
-### Configure Roo Code
+```
+Roo Proxy v0.2.0
+  Listening on: http://0.0.0.0:8080
+  Active provider: anthropic
+  Format: anthropic
+  Format translation: enabled
+  CORS: enabled
 
-In Roo Code settings, set the API base URL to:
+Endpoints:
+  OpenAI:    http://0.0.0.0:8080/v1/chat/completions
+  Anthropic: http://0.0.0.0:8080/v1/messages
+  Models:    http://0.0.0.0:8080/v1/models
+  Health:    http://0.0.0.0:8080/health
+```
+
+## Usage with AI Tools
+
+### With app.roocode.com
+
+Set the API base URL to your proxy address:
+
+```
+http://YOUR_IP:8080/v1
+```
+
+CORS is enabled by default, so browser-based access works out of the box.
+
+### With Roo Code (VS Code extension)
+
+In Roo Code settings, set the API base URL:
 
 ```
 http://127.0.0.1:8080/v1
 ```
 
-Roo Code will send requests to your local proxy, which forwards them to the configured provider.
+### With Claude CLI / Antigravity
 
-### Manage providers via CLI
+Point your CLI tool at the proxy's Anthropic endpoint:
 
 ```bash
-# List current configuration
-roo-proxy status
-
-# Add a provider
-roo-proxy add-provider ollama http://localhost:11434/v1 --priority 15
-
-# Remove a provider
-roo-proxy remove-provider openrouter
-
-# Switch default provider
-roo-proxy set-default openai
+# The proxy accepts Anthropic format on /v1/messages
+# and can route it to any provider (OpenAI, Anthropic, OpenRouter, etc.)
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8080
 ```
 
-### Select provider per-request
-
-Send the `X-Provider` header to route a specific request:
+### With OpenClaw / any OpenAI-compatible client
 
 ```bash
-curl http://127.0.0.1:8080/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "X-Provider: openai" \
-  -d '{"model":"gpt-4","messages":[{"role":"user","content":"hello"}]}'
+export OPENAI_BASE_URL=http://127.0.0.1:8080/v1
+```
+
+## How Format Translation Works
+
+When your client sends an **OpenAI-format** request to `/v1/chat/completions` but your active provider is **Anthropic**, the proxy:
+
+1. Receives the OpenAI chat completions request
+2. Translates it to Anthropic messages format (extracts system messages, converts tools, etc.)
+3. Forwards to `api.anthropic.com/v1/messages`
+4. Translates the Anthropic response back to OpenAI format
+5. Returns OpenAI-format response to your client
+
+The reverse also works: send Anthropic format to `/v1/messages` and route to an OpenAI provider.
+
+### What Gets Translated
+
+| Feature | OpenAI -> Anthropic | Anthropic -> OpenAI |
+|---------|-------------------|-------------------|
+| Messages | system role -> system param | system param -> system role |
+| Tools | function definitions -> input_schema | input_schema -> function defs |
+| Tool calls | tool_calls -> tool_use blocks | tool_use -> tool_calls |
+| Images | image_url -> image source | image source -> image_url |
+| Streaming | SSE chunks translated | SSE events translated |
+| Stop reason | stop/length/tool_calls | end_turn/max_tokens/tool_use |
+
+## Configuration
+
+```yaml
+host: 0.0.0.0
+port: 8080
+log_requests: true
+auth_token: ''
+default_provider: anthropic
+translate_formats: true
+
+cors:
+  enabled: true
+  allow_origins:
+    - '*'
+    - https://app.roocode.com
+    - http://localhost:*
+
+providers:
+  - name: anthropic
+    base_url: https://api.anthropic.com
+    api_key: $ANTHROPIC_API_KEY
+    api_format: anthropic
+    enabled: true
+    priority: 20
+    models:
+      - claude-sonnet-4-20250514
+      - claude-opus-4-20250514
+      - claude-3-5-haiku-20241022
+
+  - name: openai
+    base_url: https://api.openai.com
+    api_key: $OPENAI_API_KEY
+    api_format: openai
+    enabled: true
+    priority: 10
+    models:
+      - gpt-4o
+      - gpt-4o-mini
+      - o3-mini
+
+  - name: openrouter
+    base_url: https://openrouter.ai/api
+    api_key: $OPENROUTER_API_KEY
+    api_format: openai
+    enabled: true
+    priority: 5
+```
+
+## CLI Commands
+
+```bash
+roo-proxy init                    # Generate default config
+roo-proxy start                   # Start the proxy
+roo-proxy start --port 9090       # Custom port
+roo-proxy start -v                # Verbose logging
+roo-proxy status                  # Show config and providers
+roo-proxy add-provider NAME URL   # Add a provider
+roo-proxy remove-provider NAME    # Remove a provider
+roo-proxy set-default NAME        # Set default provider
 ```
 
 ## API Endpoints
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /health` | Health check |
-| `GET /status` | Proxy status and uptime |
-| `GET /providers` | List configured providers |
-| `/v1/*` | Proxied AI API requests |
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/v1/chat/completions` | POST | OpenAI chat completions (auto-translates if needed) |
+| `/v1/messages` | POST | Anthropic messages (auto-translates if needed) |
+| `/v1/messages/count_tokens` | POST | Token counting (Anthropic) |
+| `/v1/models` | GET | List available models |
+| `/v1/responses` | POST | OpenAI Responses API |
+| `/v1/embeddings` | POST | Embeddings (passthrough) |
+| `/v1/audio/speech` | POST | TTS (passthrough) |
+| `/health` | GET | Health check |
+| `/status` | GET | Proxy status and stats |
+| `/providers` | GET | List configured providers |
 
-## Security
+## Headers
 
-- The proxy binds to `127.0.0.1` by default (localhost only)
-- Set `auth_token` in config to require `X-Proxy-Auth` header on all proxied requests
-- API keys stored in config should have restricted file permissions (`chmod 600`)
+| Header | Description |
+|--------|-------------|
+| `X-Proxy-Auth` | Auth token (if configured) |
+| `Authorization: Bearer TOKEN` | Alternative auth (if configured) |
+| `X-Provider` | Force routing to a specific provider |
 
-## Running Tests
+## Development
 
 ```bash
 cd roo-proxy
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e '.[dev]'
-pytest -v
+pytest
 ```
 
 ## License

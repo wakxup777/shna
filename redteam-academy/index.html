@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RedTeam Academy — Azərbaycanda peşəkar etik hacker və Red Team təlim mərkəzi. Penetration testing, OSCP, Active Directory, Web Hacking və daha çox." />
+  <meta name="keywords" content="red team, etik hacker, penetration testing, kibertəhlükəsizlik kursu, OSCP, Azerbaijan, hacker kursu" />
+  <meta name="theme-color" content="#0a0e0a" />
+  <title>RedTeam Academy — Etik Hacker & Red Team Təlim Mərkəzi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Matrix arxa fon -->
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="RedTeam Academy">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">RedTeam<span class="logo-accent">_</span>Academy</span>
+        <span class="logo-bracket">]</span>
+        <span class="logo-cursor">█</span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Əsas menyu">
+        <ul>
+          <li><a href="#about">./haqqında</a></li>
+          <li><a href="#modules">./modullar</a></li>
+          <li><a href="#instructors">./təlimçilər</a></li>
+          <li><a href="#pricing">./qiymət</a></li>
+          <li><a href="#faq">./faq</a></li>
+          <li><a href="#enroll" class="btn btn-primary btn-sm">$ qeydiyyat</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menyu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <span class="status-dot"></span>
+          <span>// SİSTEM AKTİV — qeydiyyat açıqdır</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="prompt">root@redteam:~$</span>
+          <span class="typed" id="typed"></span><span class="caret">█</span>
+        </h1>
+        <p class="hero-sub">
+          Sıfırdan peşəkara — real laboratoriyalarda <strong>Red Team</strong> hücum
+          taktikalarını, <strong>Active Directory</strong> istismarını və
+          <strong>web exploitation</strong> texnikalarını öyrən. Sertifikatlı kibertəhlükəsizlik mütəxəssisi ol.
+        </p>
+        <div class="hero-cta">
+          <a href="#enroll" class="btn btn-primary">./start_mission.sh</a>
+          <a href="#modules" class="btn btn-ghost">--show-syllabus</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>500+</strong><span>məzun</span></div>
+          <div><strong>40+</strong><span>real lab</span></div>
+          <div><strong>12</strong><span>həftə</span></div>
+          <div><strong>98%</strong><span>məmnuniyyət</span></div>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">root@kali: ~/redteam</span>
+        </div>
+<pre class="terminal-body">
+<span class="t-prompt">┌──(root㉿kali)-[~]</span>
+<span class="t-prompt">└─#</span> <span class="t-cmd">nmap -sV -A 10.10.10.42</span>
+<span class="t-out">Starting Nmap 7.94 ( https://nmap.org )
+PORT     STATE  SERVICE  VERSION
+22/tcp   open   ssh      OpenSSH 8.4
+80/tcp   open   http     Apache 2.4.51
+445/tcp  open   smb      Samba 4.13.17</span>
+<span class="t-prompt">┌──(root㉿kali)-[~]</span>
+<span class="t-prompt">└─#</span> <span class="t-cmd">msfconsole -q</span>
+<span class="t-out">[*] Loading 2300 exploits ...
+msf6 ></span> <span class="t-cmd">use exploit/multi/handler</span>
+<span class="t-out">[*] Started reverse TCP handler on 10.10.14.7:4444
+[*] Sending stage (200774 bytes)
+[+] <span class="t-success">Meterpreter session 1 opened</span>
+meterpreter ></span> <span class="t-cmd">getuid</span>
+<span class="t-out">Server username: NT AUTHORITY\SYSTEM</span><span class="t-blink">▮</span>
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logos / Texnologiyalar -->
+  <section class="tech-strip">
+    <div class="container">
+      <p class="strip-label">// istifadə etdiyimiz alətlər</p>
+      <div class="tech-row">
+        <span>kali linux</span><span>·</span>
+        <span>metasploit</span><span>·</span>
+        <span>burp suite</span><span>·</span>
+        <span>nmap</span><span>·</span>
+        <span>cobalt strike</span><span>·</span>
+        <span>bloodhound</span><span>·</span>
+        <span>mimikatz</span><span>·</span>
+        <span>impacket</span><span>·</span>
+        <span>wireshark</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">// 01_haqqında</p>
+        <h2 class="section-title">Biz <span class="accent">offensive security</span> öyrədirik.</h2>
+        <p class="section-text">
+          RedTeam Academy — Azərbaycanda etik hakerlik və Red Team istiqamətində
+          ixtisaslaşmış təlim mərkəzidir. Tədrisimiz nəzəri biliklərlə kifayətlənmir;
+          hər mövzu real CTF və enterprise mühitlərdə qurulmuş laboratoriyalarda möhkəmləndirilir.
+        </p>
+        <ul class="check-list">
+          <li>Sənaye standartlarına uyğun proqram (OSCP, CRTO, CRTP)</li>
+          <li>Şəxsi VPN ilə bulud-əsaslı hücum laboratoriyaları</li>
+          <li>1-on-1 mentorluq və real layihə təcrübəsi</li>
+          <li>Karyera dəstəyi və CV/LinkedIn optimallaşdırması</li>
+        </ul>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon">{ }</div>
+          <h3>Real Hücum Ssenariləri</h3>
+          <p>Banklar və holdinglər səviyyəsində qurulmuş Active Directory mühitlərində istismar.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">&lt;/&gt;</div>
+          <h3>Web Exploitation</h3>
+          <p>OWASP Top 10, SSRF, deserialization və 0-day araşdırma metodologiyası.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">#!</div>
+          <h3>Custom Tool Yazımı</h3>
+          <p>Python və PowerShell ilə öz exploit, loader və C2 modullarını yarat.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">::</div>
+          <h3>OPSEC &amp; Evasion</h3>
+          <p>EDR/AV bypass, şifrələnmiş kanal və operativ təhlükəsizlik prinsipləri.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section class="section section-alt" id="modules">
+    <div class="container">
+      <p class="eyebrow">// 02_kurs_modulları</p>
+      <h2 class="section-title">12 həftəlik <span class="accent">Red Team</span> yol xəritəsi</h2>
+      <p class="section-text max-680">
+        Hər modul bir öncəkinin üzərində qurulur. Sıfırdan başlayan tələbə də 12 həftədən sonra
+        real engagement-da iştirak edə bilir.
+      </p>
+
+      <div class="modules-grid">
+        <article class="module">
+          <header><span class="module-num">01</span><span class="module-week">həftə 1-2</span></header>
+          <h3>Linux & Networking Fundamentals</h3>
+          <p>Bash, TCP/IP, OSI, marşrutlaşdırma, paket analizi və Kali Linux ilə tanışlıq.</p>
+          <ul><li>Wireshark</li><li>tcpdump</li><li>iptables</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">02</span><span class="module-week">həftə 3</span></header>
+          <h3>Reconnaissance & OSINT</h3>
+          <p>Passiv və aktiv kəşfiyyat, hədəfin rəqəmsal izinin çıxarılması.</p>
+          <ul><li>Recon-ng</li><li>theHarvester</li><li>Shodan</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">03</span><span class="module-week">həftə 4</span></header>
+          <h3>Vulnerability Scanning</h3>
+          <p>Nmap NSE, Nessus, Nuclei ilə zəiflik aşkarlanması və CVSS qiymətləndirməsi.</p>
+          <ul><li>Nmap</li><li>Nessus</li><li>Nuclei</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">04</span><span class="module-week">həftə 5-6</span></header>
+          <h3>Web Application Hacking</h3>
+          <p>OWASP Top 10, SQLi, XSS, SSRF, IDOR, JWT istismarı və API security.</p>
+          <ul><li>Burp Suite</li><li>sqlmap</li><li>ffuf</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">05</span><span class="module-week">həftə 7</span></header>
+          <h3>Exploitation & Metasploit</h3>
+          <p>Public exploit-lərin uyğunlaşdırılması, payload generasiyası, MSF avtomatlaşdırma.</p>
+          <ul><li>Metasploit</li><li>msfvenom</li><li>searchsploit</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">06</span><span class="module-week">həftə 8</span></header>
+          <h3>Post-Exploitation & Pivoting</h3>
+          <p>Daxili şəbəkəyə pivot, tunelinq, credential harvesting, persistence.</p>
+          <ul><li>Chisel</li><li>SOCKS</li><li>Mimikatz</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">07</span><span class="module-week">həftə 9-10</span></header>
+          <h3>Active Directory Attacks</h3>
+          <p>Kerberoasting, AS-REP, DCSync, Golden/Silver Ticket, ADCS istismarı.</p>
+          <ul><li>BloodHound</li><li>Impacket</li><li>Rubeus</li></ul>
+        </article>
+
+        <article class="module">
+          <header><span class="module-num">08</span><span class="module-week">həftə 11</span></header>
+          <h3>C2, Evasion & OPSEC</h3>
+          <p>Command &amp; Control infrastrukturu, AV/EDR bypass, payload obfuskasiyası.</p>
+          <ul><li>Cobalt Strike</li><li>Sliver</li><li>Donut</li></ul>
+        </article>
+
+        <article class="module module-final">
+          <header><span class="module-num">09</span><span class="module-week">həftə 12</span></header>
+          <h3>Capstone — Real Engagement</h3>
+          <p>Tam korporativ mühitə qarşı 5 günlük Red Team əməliyyatı və hesabat yazımı.</p>
+          <ul><li>Reporting</li><li>Debrief</li><li>Sertifikat</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section class="section" id="instructors">
+    <div class="container">
+      <p class="eyebrow">// 03_təlimçilər</p>
+      <h2 class="section-title">Sənaye <span class="accent">peşəkarları</span> tərəfindən</h2>
+      <div class="instructors-grid">
+        <article class="instructor">
+          <div class="avatar">RM</div>
+          <h3>Rəşad Məmmədov</h3>
+          <p class="role">Lead Red Team Operator</p>
+          <p>OSCP · OSEP · CRTO. 8+ il bank və telekom sahəsində offensive engagement təcrübəsi.</p>
+        </article>
+        <article class="instructor">
+          <div class="avatar">EQ</div>
+          <h3>Elvin Quliyev</h3>
+          <p class="role">Senior Web Security Researcher</p>
+          <p>Bug Bounty TOP-100 (HackerOne). 30+ CVE müəllifi. OWASP Baku chapter lideri.</p>
+        </article>
+        <article class="instructor">
+          <div class="avatar">NA</div>
+          <h3>Nigar Əliyeva</h3>
+          <p class="role">Active Directory Specialist</p>
+          <p>CRTP · CRTE. Enterprise AD mühitlərində 6+ illik blue/red team təcrübəsi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <p class="eyebrow">// 04_qiymətlər</p>
+      <h2 class="section-title">Səviyyəni <span class="accent">seç</span></h2>
+
+      <div class="pricing-grid">
+        <article class="plan">
+          <h3>Recruit</h3>
+          <p class="plan-price"><span>₼</span>590<small>/aylıq</small></p>
+          <p class="plan-desc">Yeni başlayanlar üçün — fundamental hazırlıq.</p>
+          <ul>
+            <li>Linux &amp; Networking modulu</li>
+            <li>Həftəlik canlı dərslər</li>
+            <li>Discord cəmiyyətinə giriş</li>
+            <li>5 lab tapşırığı</li>
+          </ul>
+          <a href="#enroll" class="btn btn-ghost">./seç</a>
+        </article>
+
+        <article class="plan plan-featured">
+          <div class="badge">// ən populyar</div>
+          <h3>Operator</h3>
+          <p class="plan-price"><span>₼</span>1490<small>/12 həftə</small></p>
+          <p class="plan-desc">Tam Red Team yol xəritəsi — sıfırdan capstone-a.</p>
+          <ul>
+            <li>Bütün 9 modul</li>
+            <li>40+ real laboratoriya</li>
+            <li>1-on-1 mentor sessiyaları</li>
+            <li>Capstone Red Team engagement</li>
+            <li>Sertifikat &amp; karyera dəstəyi</li>
+          </ul>
+          <a href="#enroll" class="btn btn-primary">./qeydiyyat</a>
+        </article>
+
+        <article class="plan">
+          <h3>Elite Squad</h3>
+          <p class="plan-price"><span>₼</span>2990<small>/sifarişlə</small></p>
+          <p class="plan-desc">Korporativ qruplar üçün — fərdi proqram.</p>
+          <ul>
+            <li>Komandaya uyğun proqram</li>
+            <li>Şirkət daxili lab quraşdırma</li>
+            <li>Purple Team simulyasiyası</li>
+            <li>Hesabat və debrief</li>
+          </ul>
+          <a href="#enroll" class="btn btn-ghost">./əlaqə</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container max-820">
+      <p class="eyebrow">// 05_faq</p>
+      <h2 class="section-title">Tez-tez verilən <span class="accent">suallar</span></h2>
+
+      <div class="faq">
+        <details>
+          <summary>Sıfırdan başlayıram, mənə uyğundurmu?</summary>
+          <p>Bəli. Birinci 2 həftə tamamilə fundamental — Linux, networking və skript yazımı. Tələbələrimizin 60%-i texniki olmayan sahələrdən gəlir.</p>
+        </details>
+        <details>
+          <summary>Dərslər nə formatdadır?</summary>
+          <p>Həftədə 3 canlı sessiya (Zoom üzərindən), yazılan dərslər platformamızda saxlanılır. Hər həftə tapşırıq və lab. 24/7 Discord dəstəyi.</p>
+        </details>
+        <details>
+          <summary>Sertifikat verilirmi?</summary>
+          <p>Bəli. Capstone-u uğurla bitirən tələbələrə RedTeam Academy sertifikatı verilir. Həmçinin OSCP/CRTO imtahanlarına hazırlıq materialı təqdim edirik.</p>
+        </details>
+        <details>
+          <summary>Lazımi avadanlıq nədir?</summary>
+          <p>16 GB RAM, 256 GB SSD olan istənilən noutbuk. Laboratoriyalar bizim bulud mühitimizdədir, sadəcə VPN bağlantısı yetərlidir.</p>
+        </details>
+        <details>
+          <summary>Hissə-hissə ödəniş mümkündürmü?</summary>
+          <p>Bəli, 3 və 6 aylıq taksit imkanı var. Tələbələr üçün 15% endirim tətbiq olunur.</p>
+        </details>
+        <details>
+          <summary>Bu qanunidirmi?</summary>
+          <p>Tamamilə. Bütün təlim yalnız bizim icazəli laboratoriya mühitlərində aparılır. Etika və qanunçuluq fundamental modulların bir hissəsidir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enroll -->
+  <section class="section section-alt" id="enroll">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">// 06_qeydiyyat</p>
+        <h2 class="section-title">Növbəti <span class="accent">missiya</span> sənindir.</h2>
+        <p class="section-text">
+          Formu doldur, 24 saat ərzində komandamız səninlə əlaqə saxlayacaq.
+          Pulsuz oriyentasiya zəngi planlaşdıracağıq və sənə uyğun planı seçəcəyik.
+        </p>
+        <ul class="check-list">
+          <li>Pulsuz 30-dəqiqəlik konsultasiya</li>
+          <li>Səviyyə qiymətləndirmə testi</li>
+          <li>Fərdi yol xəritəsi</li>
+        </ul>
+        <p class="contact">
+          <span>./əlaqə:</span><br>
+          <a href="mailto:hello@redteam.az">hello@redteam.az</a><br>
+          <a href="tel:+994000000000">+994 00 000 00 00</a>
+        </p>
+      </div>
+
+      <form class="enroll-form" id="enroll-form" novalidate>
+        <div class="form-row">
+          <label for="name">// ad_soyad</label>
+          <input type="text" id="name" name="name" placeholder="Rəşad Məmmədov" required />
+        </div>
+        <div class="form-row">
+          <label for="email">// email</label>
+          <input type="email" id="email" name="email" placeholder="user@domain.az" required />
+        </div>
+        <div class="form-row">
+          <label for="phone">// telefon</label>
+          <input type="tel" id="phone" name="phone" placeholder="+994 50 ..." />
+        </div>
+        <div class="form-row">
+          <label for="plan">// plan</label>
+          <select id="plan" name="plan">
+            <option value="recruit">Recruit — ₼590/ay</option>
+            <option value="operator" selected>Operator — ₼1490</option>
+            <option value="elite">Elite Squad — Korporativ</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message">// niyyət</label>
+          <textarea id="message" name="message" rows="3" placeholder="Niyə red team-ə qoşulmaq istəyirsən?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">./submit_application.sh</button>
+        <p class="form-note" id="form-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#hero" class="logo logo-sm">
+          <span class="logo-bracket">[</span>
+          <span>RedTeam<span class="logo-accent">_</span>Academy</span>
+          <span class="logo-bracket">]</span>
+        </a>
+        <p>Azərbaycanda offensive security təlim mərkəzi. Etik haker yetişdiririk.</p>
+      </div>
+      <div>
+        <h4>./naviqasiya</h4>
+        <ul>
+          <li><a href="#about">Haqqında</a></li>
+          <li><a href="#modules">Modullar</a></li>
+          <li><a href="#pricing">Qiymət</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>./sosial</h4>
+        <ul>
+          <li><a href="#" aria-label="Telegram">Telegram</a></li>
+          <li><a href="#" aria-label="Discord">Discord</a></li>
+          <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+          <li><a href="#" aria-label="GitHub">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>./hüquqi</h4>
+        <ul>
+          <li><a href="#">Məxfilik siyasəti</a></li>
+          <li><a href="#">İstifadə şərtləri</a></li>
+          <li><a href="#">Etik kodeks</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>// © <span id="year"></span> RedTeam Academy. <span class="accent">whoami</span> — Bakı, Azərbaycan.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
